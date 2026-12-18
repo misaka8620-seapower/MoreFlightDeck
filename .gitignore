@@ -1,0 +1,17 @@
+# 构建产物
+bin/
+obj/
+*.dll
+*.pdb
+*.user
+.vs/
+.idea/
+
+# 本机路径配置（不要提交）
+Directory.Build.props
+
+# 日志与备份
+*.log
+backups/
+*.bak
+*.bak-*
