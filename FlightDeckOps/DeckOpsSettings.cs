@@ -353,6 +353,8 @@ namespace FlightDeckOpsMod
                    _cfg.AutoAirWingPerType, v => _cfg.AutoAirWingPerType = v);
             AddBool(root, "SetAutoWingOnDeck", "直接生成到甲板", "Spawn directly on deck",
                     _cfg.AutoAirWingOnDeck, v => _cfg.AutoAirWingOnDeck = v);
+            AddBool(root, "SetInitialParking", "开局按初始停放点摆机", "Initial parking at start",
+                    _cfg.InitialParking, v => _cfg.InitialParking = v);
             root.Children.Add(Hint(T("SetAutoWingHint",
                 "仅玩家航母；机队为空（0 架）时按 战斗机→预警机→反潜机 补机，其余留在机库。",
                 "Player carriers only; fills an empty air wing (fighters, AEW, ASW); the rest stay in the hangar.")));

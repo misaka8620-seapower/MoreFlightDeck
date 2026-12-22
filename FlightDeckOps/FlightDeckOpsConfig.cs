@@ -34,6 +34,14 @@ namespace FlightDeckOpsMod
         /// <summary>自动补的飞机**直接生成到甲板停放位**（0=只补进机库，由玩家自己出库）。</summary>
         public bool AutoAirWingOnDeck = true;
 
+        /// <summary>
+        /// **开局初始停放**（2026-12-22）：舰船 ini 里点位写了 `DeckOpsInitialSpot=`（Fighter/AEW/ASW）
+        /// 时，开局从机库取飞机摆到这些点位上（`DeckOpsInitialParking`）。
+        /// 1=开（默认，一直以来的行为）；0=不摆（开局甲板全空，飞机留在机库）。
+        /// 与 AutoAirWing 独立：AutoAirWing 只管"机队完全为空时补库存"。
+        /// </summary>
+        public bool InitialParking = true;
+
         // ---- 面板 ----
         /// <summary>面板开关主键（默认 Alt+F11；cfg 里可写 "Alt+F11" / "Ctrl+Shift+K" 这类带修饰键的写法）。</summary>
         public KeyCode TogglePanel = KeyCode.F11;
@@ -303,6 +311,7 @@ namespace FlightDeckOpsMod
                         case "autoairwing": AutoAirWing = ParseBool(val, AutoAirWing); break;
                         case "autoairwingpertype": AutoAirWingPerType = ParseInt(val, AutoAirWingPerType); break;
                         case "autoairwingondeck": AutoAirWingOnDeck = ParseBool(val, AutoAirWingOnDeck); break;
+                        case "initialparking": InitialParking = ParseBool(val, InitialParking); break;
                         case "togglepanel": ParseHotkey(val); break;
                         case "togglesettings":
                             ParseHotkey(val, ref ToggleSettings, ref ToggleSettingsAlt, ref ToggleSettingsCtrl, ref ToggleSettingsShift);
@@ -448,6 +457,7 @@ namespace FlightDeckOpsMod
             b("AutoAirWing", AutoAirWing);
             n("AutoAirWingPerType", AutoAirWingPerType);
             b("AutoAirWingOnDeck", AutoAirWingOnDeck);
+            b("InitialParking", InitialParking);
             d["TogglePanel"] = (TogglePanelAlt ? "Alt+" : "") + (TogglePanelCtrl ? "Ctrl+" : "")
                              + (TogglePanelShift ? "Shift+" : "") + TogglePanel.ToString();
             d["ToggleSettings"] = (ToggleSettingsAlt ? "Alt+" : "") + (ToggleSettingsCtrl ? "Ctrl+" : "")

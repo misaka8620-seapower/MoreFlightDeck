@@ -110,6 +110,14 @@ namespace FlightDeckOpsMod
 
         private static void Apply(FlightDeck deck)
         {
+            // 面板开关《开局按初始停放点摆机》（cfg `InitialParking`，2026-12-22）：关掉就不摆
+            var cfg = FlightDeckOpsConfig.Loaded;
+            if (cfg != null && (!cfg.Enabled || !cfg.InitialParking))
+            {
+                FlightDeckOpsDebug.Diag("FlightDeckOps: [初始停放] cfg 已关闭 InitialParking → 跳过");
+                return;
+            }
+
             // 读档恢复：飞机早就在了，别再摆一遍（否则一读档凭空多一批）
             if (SaveLoadManager.IsASaveFile) return;
 
